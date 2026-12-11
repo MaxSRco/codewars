@@ -9,14 +9,24 @@
 // spinWords("JavaScript")               // → "tpircSavaJ"
 // spinWords("")                         // → ""
 
-function spinWords(sentence) {
+function spin_Words(sentence) {
     let reversedSentence = []
     const arrOfWords = sentence.split(' ')
     for (let i = 0; i < arrOfWords.length; i++) {
-        if (arrOfWords[i].length >= 5) reversedSentence.push(arrOfWords[i].split('').reverse().join(''))
-        else reversedSentence.push(arrOfWords[i])
+        arrOfWords[i].length >= 5 ? reversedSentence
+            .push(arrOfWords[i]
+                .split('')
+                .reverse()
+                .join('')) : reversedSentence.push(arrOfWords[i])
     }
     return reversedSentence.join(' ')
+}
+
+function spinWords(string) {
+    return string
+        .split(' ')
+        .map(word => word.length >= 5 ? word.split('').reverse().join('') : word)
+        .join(' ')
 }
 
 console.log(spinWords("Hey fellow warriors"))
